@@ -170,18 +170,25 @@ La integración física definitiva permanece pendiente.
 
 ## `olap/`
 
-Reservado para:
+Los scripts trabajan en la base `mineria_datos_2026b`, esquema `proyecto`.
+La fuente de la estrella es `proyecto.afluencia_diaria_historica`.
 
-- modelo dimensional;
-- tablas de hechos;
-- dimensiones;
-- agregaciones;
-- consultas OLAP;
-- estructuras analíticas multisistema.
+| Script | Función |
+|---|---|
+| [01 · Crear modelo](olap/01_crear_modelo_dimensional.sql) | Crea las tres dimensiones y la tabla de hechos. |
+| [02 · Cargar dimensiones](olap/02_cargar_dimensiones.sql) | Carga el calendario, las unidades operativas y los estados de calidad. |
+| [03 · Cargar hechos](olap/03_cargar_hechos.sql) | Ejecuta la carga inicial sobre la tabla de hechos vacía y comprueba los conteos del corte. |
+| [04 · Conciliar histórica](olap/04_conciliar_estrella_historica.sql) | Compara las claves, la afluencia, la calidad y la procedencia por sistema. |
+| [05 · Conciliar ventana común](olap/05_conciliar_ventana_comun.sql) | Comprueba la igualdad de las 70,844 filas en ambos sentidos. |
+| [06 · Promedio por tipo de día](olap/06_afluencia_promedio_tipo_dia.sql) | Compara promedios diarios e informa cuántos días entran en cada grupo. |
+| [07 · Variación mensual](olap/07_variacion_mensual_por_unidad.sql) | Ordena las líneas de Metro y los servicios de RTP por su desviación estándar en julio de 2026. |
 
-Actualmente permanece pendiente.
+Con la histórica validada y la estrella por crear, el orden de implementación
+es `01 → 02 → 03`. En una estrella ya cargada, los scripts `04` y `05`
+permiten reproducir las validaciones y los scripts `06` y `07` reproducen los
+resultados analíticos. Los cuatro son de solo lectura.
 
-No debe diseñarse ni implementarse el modelo dimensional definitivo hasta comprender suficientemente las granularidades de todos los sistemas de transporte seleccionados.
+[Diseño y resultados verificados](../docs/modelo_dimensional_multisistema.md)
 
 ---
 

@@ -2351,34 +2351,22 @@ Uso previsto:
 
 # 20. Modelo dimensional / OLAP
 
-> **Estado: diseño por validar. No existe todavía un modelo dimensional definitivo.**
+El Equipo 13 implementó y validó en PostgreSQL un esquema en estrella
+para analizar la afluencia diaria de los seis sistemas de transporte.
+La tabla `proyecto.hecho_afluencia_unidad_dia` contiene una fila por fecha
+y unidad operativa. Cada unidad se identifica dentro de su sistema.
 
-La arquitectura futura deberá evaluar un esquema dimensional compatible con la granularidad integrada.
+La estrella conserva los 168,053 hechos de la base histórica. La conciliación
+por sistema confirmó cero claves faltantes, cero sobrantes y cero diferencias
+de afluencia, calidad o procedencia. Las 70,844 observaciones de la ventana
+común están incluidas en ese total.
 
-Posibles dimensiones candidatas:
+Las consultas OLAP permiten comparar la afluencia diaria promedio por tipo
+de día y analizar la variación mensual por línea de Metro o servicio de RTP.
+Ambas informan cuántos días respaldan cada resultado.
 
-- `dim_tiempo`
-- `dim_sistema`
-- `dim_linea`
-- `dim_estacion`
-- `dim_tipo_acceso` cuando aplique
-- dimensiones geográficas si se autoriza y justifica su integración
-
-Posible hecho central:
-
-- afluencia / demanda observada
-
-Antes de implementar el modelo se debe resolver:
-
-1. granularidad común;
-2. claves sustitutas o naturales;
-3. compatibilidad entre sistemas;
-4. historia disponible;
-5. dimensiones con diferente nivel de detalle;
-6. medidas aditivas y no aditivas;
-7. manejo de categorías no disponibles en todos los sistemas.
-
-No debe crearse un esquema estrella únicamente por apariencia; debe representar correctamente el proceso analítico.
+- [Diseño de la estrella, controles y resultados](proyecto/docs/modelo_dimensional_multisistema.md)
+- [Scripts de creación, carga, conciliación y consultas OLAP](proyecto/sql/olap/)
 
 ---
 
@@ -3324,7 +3312,7 @@ Nunca se debe mantener una regla del README si contradice una instrucción poste
 | Checkpoint multisistema final | ✅ Validado para los seis sistemas |
 | Integración física en la ventana común | ✅ 70,844 claves en `proyecto.afluencia_diaria_multisistema` |
 | [Base histórica multisistema](proyecto/docs/base_historica_multisistema.md) | ✅ 168,053 claves validadas en `proyecto.afluencia_diaria_historica`, de las cuales 150,572 tienen afluencia y 17,481 conservan `NULL` |
-| Modelo dimensional / OLAP | ⚪ Pendiente |
+| [Modelo dimensional / OLAP](proyecto/docs/modelo_dimensional_multisistema.md) | ✅ Estrella implementada y conciliada en PostgreSQL. Dos consultas OLAP verificadas en DBeaver. |
 | Modelado | ⚪ Pendiente |
 | Evaluación | ⚪ Pendiente |
 | Entregables finales | ⚪ Pendiente |
