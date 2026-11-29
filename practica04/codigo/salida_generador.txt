@@ -1,0 +1,9 @@
+0D_total.sql
+1D_mes.sql
+1D_municipio.sql
+1D_tipo_paciente.sql
+2D_municipio_mes.sql
+2D_tipo_paciente_mes.sql
+2D_tipo_paciente_municipio.sql
+3D_tipo_paciente_municipio_mes.sql
+Total: 8 cubos

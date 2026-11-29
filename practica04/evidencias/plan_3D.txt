@@ -1,0 +1,58 @@
+QUERY PLAN                                                                                                                                                                               |
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+Incremental Sort  (cost=160780.02..573990.33 rows=2099997 width=87) (actual time=1830.915..2824.370 rows=19479.00 loops=1)                                                               |
+  Sort Key: a.tipo_paciente, r.entidad_res, r.municipio_res, r.nombre_entidad, r.nombre_municipio, ((date_trunc('month'::text, (t.fecha)::timestamp with time zone))::date)              |
+  Presorted Key: a.tipo_paciente, r.entidad_res, r.municipio_res                                                                                                                         |
+  Full-sort Groups: 568  Sort Method: quicksort  Average Memory: 27kB  Peak Memory: 27kB                                                                                                 |
+  Buffers: shared hit=16386 read=8318, temp read=17799 written=17841                                                                                                                     |
+  ->  GroupAggregate  (cost=160776.24..499855.36 rows=2099997 width=87) (actual time=1819.415..2814.429 rows=19479.00 loops=1)                                                           |
+        Group Key: a.tipo_paciente, r.entidad_res, r.municipio_res, ((date_trunc('month'::text, (t.fecha)::timestamp with time zone))::date)                                             |
+        Buffers: shared hit=16386 read=8318, temp read=17799 written=17841                                                                                                               |
+        ->  Gather Merge  (cost=160776.24..405355.50 rows=2099997 width=37) (actual time=1815.187..2349.904 rows=2099997.00 loops=1)                                                     |
+              Workers Planned: 2                                                                                                                                                         |
+              Workers Launched: 2                                                                                                                                                        |
+              Buffers: shared hit=16386 read=8318, temp read=17799 written=17841                                                                                                         |
+              ->  Sort  (cost=159776.22..161963.71 rows=874999 width=37) (actual time=1627.558..1768.863 rows=699999.00 loops=3)                                                         |
+                    Sort Key: a.tipo_paciente, r.entidad_res, r.municipio_res, ((date_trunc('month'::text, (t.fecha)::timestamp with time zone))::date)                                  |
+                    Sort Method: external merge  Disk: 37736kB                                                                                                                           |
+                    Buffers: shared hit=16386 read=8318, temp read=17799 written=17841                                                                                                   |
+                    Worker 0:  Sort Method: external merge  Disk: 31936kB                                                                                                                |
+                    Worker 1:  Sort Method: external merge  Disk: 35048kB                                                                                                                |
+                    ->  Hash Left Join  (cost=1097.10..49492.53 rows=874999 width=37) (actual time=11.126..1071.403 rows=699999.00 loops=3)                                              |
+                          Hash Cond: (f.id_fecha_ingreso = t.id_fecha)                                                                                                                   |
+                          Buffers: shared hit=16356 read=8318                                                                                                                            |
+                          ->  Hash Left Join  (cost=1084.27..40598.06 rows=874999 width=37) (actual time=10.846..680.454 rows=699999.00 loops=3)                                         |
+                                Hash Cond: (f.id_residencia = r.id_residencia)                                                                                                           |
+                                Buffers: shared hit=16347 read=8318                                                                                                                      |
+                                ->  Hash Left Join  (cost=1005.97..38218.78 rows=874999 width=12) (actual time=9.659..492.023 rows=699999.00 loops=3)                                    |
+                                      Hash Cond: (f.id_atencion = a.id_atencion)                                                                                                         |
+                                      Buffers: shared hit=16272 read=8318                                                                                                                |
+                                      ->  Hash Left Join  (cost=950.07..35861.24 rows=874999 width=14) (actual time=9.467..355.996 rows=699999.00 loops=3)                               |
+                                            Hash Cond: (f.id_perfil = p.id_perfil)                                                                                                       |
+                                            Buffers: shared hit=16269 read=8318                                                                                                          |
+                                            ->  Parallel Seq Scan on fact_registro_covid f  (cost=0.00..32613.99 rows=874999 width=16) (actual time=0.072..72.982 rows=699999.00 loops=3)|
+                                                  Buffers: shared hit=15546 read=8318                                                                                                    |
+                                            ->  Hash  (cost=556.14..556.14 rows=31514 width=6) (actual time=9.279..9.280 rows=31514.00 loops=3)                                          |
+                                                  Buckets: 32768  Batches: 1  Memory Usage: 1488kB                                                                                       |
+                                                  Buffers: shared hit=723                                                                                                                |
+                                                  ->  Seq Scan on dim_perfil_demografico p  (cost=0.00..556.14 rows=31514 width=6) (actual time=0.076..4.667 rows=31514.00 loops=3)      |
+                                                        Buffers: shared hit=723                                                                                                          |
+                                      ->  Hash  (cost=30.40..30.40 rows=2040 width=6) (actual time=0.169..0.170 rows=13.00 loops=3)                                                      |
+                                            Buckets: 2048  Batches: 1  Memory Usage: 17kB                                                                                                |
+                                            Buffers: shared hit=3                                                                                                                        |
+                                            ->  Seq Scan on dim_atencion_clinica a  (cost=0.00..30.40 rows=2040 width=6) (actual time=0.158..0.160 rows=13.00 loops=3)                   |
+                                                  Buffers: shared hit=3                                                                                                                  |
+                                ->  Hash  (cost=48.69..48.69 rows=2369 width=33) (actual time=1.156..1.157 rows=2369.00 loops=3)                                                         |
+                                      Buckets: 4096  Batches: 1  Memory Usage: 189kB                                                                                                     |
+                                      Buffers: shared hit=75                                                                                                                             |
+                                      ->  Seq Scan on dim_residencia r  (cost=0.00..48.69 rows=2369 width=33) (actual time=0.055..0.687 rows=2369.00 loops=3)                            |
+                                            Buffers: shared hit=75                                                                                                                       |
+                          ->  Hash  (cost=7.37..7.37 rows=437 width=8) (actual time=0.249..0.250 rows=437.00 loops=3)                                                                    |
+                                Buckets: 1024  Batches: 1  Memory Usage: 26kB                                                                                                            |
+                                Buffers: shared hit=9                                                                                                                                    |
+                                ->  Seq Scan on dim_fecha t  (cost=0.00..7.37 rows=437 width=8) (actual time=0.112..0.176 rows=437.00 loops=3)                                           |
+                                      Buffers: shared hit=9                                                                                                                              |
+Planning:                                                                                                                                                                                |
+  Buffers: shared hit=15                                                                                                                                                                 |
+Planning Time: 0.763 ms                                                                                                                                                                  |
+Execution Time: 2829.980 ms                                                                                                                                                              |
