@@ -156,7 +156,18 @@ El equipo completó el checkpoint final de los seis sistemas y validó dos tabla
 
 La tabla histórica contiene 150,572 claves con afluencia y 17,481 con `NULL`. Estas últimas corresponden a 17,227 claves de Metrobús anteriores al primer valor conocido de su línea, 31 colisiones de Metro y 223 restricciones de RTP. La conciliación con el candidato histórico confirmó que en los seis sistemas coinciden las claves, la afluencia, el estado de calidad y la procedencia de la unidad operativa.
 
-La siguiente etapa es el diseño del modelo dimensional. Las reglas de integración y los resultados de validación se encuentran en la [documentación de la base histórica](docs/base_historica_multisistema.md).
+El Equipo 13 implementó y validó el modelo dimensional en PostgreSQL.
+La estrella conserva las 168,053 claves de la base histórica, con su
+afluencia, estado de calidad y procedencia de la unidad. La conciliación
+por sistema y la comparación independiente de las 70,844 filas de la
+ventana común dieron cero diferencias.
+
+Las primeras consultas OLAP comparan la afluencia diaria por tipo de día
+y la variación mensual por unidad operativa. La siguiente etapa del
+proyecto es el análisis exploratorio consolidado de la demanda.
+
+- [Reglas de integración y base histórica](docs/base_historica_multisistema.md)
+- [Modelo dimensional, validaciones y resultados OLAP](docs/modelo_dimensional_multisistema.md)
 
 ### Estado de iteraciones
 
