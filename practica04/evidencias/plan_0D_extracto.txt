@@ -1,0 +1,8 @@
+Extracto transcrito de la salida compartida de DBeaver.
+Finalize Aggregate: rows=1 loops=1
+Workers Planned: 2; Workers Launched: 2
+Parallel Seq Scan on fact_registro_covid f: rows=699999 loops=3
+Hash Left Join: f.id_perfil = p.id_perfil
+Buffers: shared hit=15484 read=9103
+Planning Time: 3.851 ms
+Execution Time: 993.328 ms

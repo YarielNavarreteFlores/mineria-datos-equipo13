@@ -2223,7 +2223,7 @@ Debe actualizarse cada vez que exista una nueva práctica.
 | 1 | Definición del proyecto semestral | Directa | ✅ Entregada | `practica01/` |
 | 2 | Práctica 2 completada conforme a las instrucciones de la entrega | Relacionada con preparación, calidad, SQL y reproducibilidad| ✅ Entregada | `practica02/` |
 | 3 | Modelo multidimensional y ETL | Diseño dimensional, migración y exploración de registros de COVID-19 | ✅ Entregada | [practica03/](practica03/) |
-| 4 | Por definir | Por determinar | ⚪ Pendiente | — |
+| 4 | Lattice de cubos de datos y exploración OLAP | Exploración del modelo de vigilancia de la Práctica 3 mediante cubos y un tablero en Metabase | ✅ Entregada | [practica04/](practica04/) |
 | 5 | Por definir | Por determinar | ⚪ Pendiente | — |
 | 6 | Por definir | Por determinar | ⚪ Pendiente | — |
 | 7 | Por definir | Por determinar | ⚪ Pendiente | — |

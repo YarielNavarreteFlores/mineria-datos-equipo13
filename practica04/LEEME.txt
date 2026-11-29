@@ -1,0 +1,11 @@
+Práctica 4 · Minería de Datos · Equipo 13 · 5AV1
+Los reportes en PDF y Word están en la carpeta reporte/.
+Requisito para consultar los hechos: PostgreSQL con la base covid20a23sedi y el esquema p3_covid cargado en la Práctica 3.
+1. Desde codigo, ejecutar: python P4_03_generar_lattice.py
+   Escribe ocho SELECT en sql_lattice y muestra sus nombres. Python 3, solo biblioteca estándar.
+2. En DBeaver abrir un archivo SQL en la conexión anterior y ejecutar la sentencia completa. Comparar 0D con los totales del reporte.
+3. consultas_olap contiene versiones reproducibles de las operaciones y tarjetas a partir del modelo y filtros documentados. Los CSV originales están en resultados. Los nombres de mes y separadores de millares de esos archivos corresponden al formato de Metabase.
+4. Abrir tablero_4_matriz_metabase.sql en el editor SQL de Metabase. Para cada variable crear un filtro de campo y usar el alias indicado en el encabezado. Guardar la pregunta como tabla. Añadirla al tablero y vincular sus filtros de fecha y alcaldía a los parámetros correspondientes. El tablero se ejecuta en la instalación local del equipo.
+5. Comprobar la matriz con enero de 2022 y ÁLVARO OBREGÓN. Debe mostrar 32,488 ambulatorios y 123 hospitalizados.
+6. Para medir tiempos anteponer EXPLAIN (ANALYZE, BUFFERS) al SELECT deseado. evidencias incluye el plan completo del cubo 3D y un extracto del 0D.
+7. interpretacion contiene el prompt y la respuesta de Qwen. La tabla de contraste está en el reporte.
