@@ -162,12 +162,11 @@ afluencia, estado de calidad y procedencia de la unidad. La conciliación
 por sistema y la comparación independiente de las 70,844 filas de la
 ventana común dieron cero diferencias.
 
-Las primeras consultas OLAP comparan la afluencia diaria por tipo de día
-y la variación mensual por unidad operativa. La siguiente etapa del
-proyecto es el análisis exploratorio consolidado de la demanda.
+Las consultas OLAP comparan la afluencia diaria por tipo de día y la variación mensual por unidad operativa. El análisis exploratorio consolidado describe la evolución mensual por sistema, la brecha por tipo de día, la variación por unidad operativa y las fechas con afluencia inusual. Las cuatro consultas utilizan la ventana común del 1 de enero de 2022 al 31 de julio de 2026.
 
 - [Reglas de integración y base histórica](docs/base_historica_multisistema.md)
 - [Modelo dimensional, validaciones y resultados OLAP](docs/modelo_dimensional_multisistema.md)
+- [Análisis exploratorio, hallazgos y criterios de cobertura](docs/analisis_exploratorio_multisistema.md)
 
 ### Estado de iteraciones
 
@@ -1906,34 +1905,9 @@ La integración física multisistema continúa pendiente.
 
 ## Próximo objetivo
 
-Los seis sistemas definidos actualmente dentro del alcance han completado:
+El equipo completó la integración histórica de los seis sistemas, validó el esquema estrella y documentó los resultados de OLAP y del análisis exploratorio.
 
-```text
-pipeline individual
-+
-checkpoint individual
-+
-evaluación de compatibilidad
-```
-
-El siguiente bloque técnico es:
-
-```text
-CHECKPOINT MULTISISTEMA FINAL
-```
-
-Su objetivo será cerrar formalmente el contrato común antes de construir una integración física.
-
-Todavía no debe construirse:
-
-```text
-tabla de hechos multisistema definitiva
-modelo dimensional definitivo
-dataset multisistema definitivo en processed/
-cubo OLAP definitivo
-```
-
-hasta cerrar dicho checkpoint.
+El siguiente paso es formular la pregunta predictiva. Antes de entrenar, el equipo definirá qué afluencia quiere estimar, para qué unidad operativa y con cuánta anticipación. También establecerá qué datos estarán disponibles al emitir el pronóstico, qué periodo reservará para la prueba y con qué pronóstico de referencia evaluará el modelo.
 
 ---
 
@@ -1990,7 +1964,7 @@ Evaluación
 | Comprensión del negocio | Avanzada |
 | Comprensión de los datos | Avanzada para Metro, Metrobús, RTP, Cablebús, Trolebús y Tren Ligero |
 | Preparación de datos | Pipelines individuales de los seis sistemas validados |
-| Integración multisistema | Contrato conceptual `fecha × sistema × unidad_operativa` validado para seis sistemas; 70,844 claves únicas; 0 duplicadas; 1,673 fechas comunes; 223 claves con restricción de calidad; estado global APROBADO CON RESTRICCIONES; integración física pendiente |
-| Modelado | Pendiente |
+| Integración multisistema | Base histórica validada con 168,053 claves. La estrella conserva las 168,053 y la conciliación de las 70,844 claves de la ventana común dio cero diferencias. |
+| Modelado predictivo | Pendiente de definir la variable objetivo, la unidad de predicción, el horizonte y el protocolo de evaluación temporal. |
 | Evaluación | Pendiente |
 | Despliegue académico | Pendiente |

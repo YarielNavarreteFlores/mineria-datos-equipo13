@@ -986,6 +986,15 @@ El checkpoint multisistema final quedó validado para los seis sistemas. Postgre
 
 Para verificar una base ya cargada, se utiliza el script `07_validar_tabla_historica.sql`. En la carga validada, los seis sistemas presentaron cero claves faltantes o sobrantes y cero diferencias de afluencia, calidad o procedencia. De las 168,053 claves, 150,572 tienen afluencia y 17,481 conservan `NULL`. Las reglas por sistema se describen en la [documentación de la base histórica](../docs/base_historica_multisistema.md).
 
-# Siguiente bloque del proyecto
+## Modelo dimensional, OLAP y análisis exploratorio
 
-La siguiente etapa es diseñar el modelo dimensional a partir de la granularidad validada. Después siguen OLAP, el análisis exploratorio consolidado, la minería de datos y la evaluación.
+| Carpeta y scripts | Qué permiten hacer |
+|---|---|
+| [olap/](olap/) · 01 a 03 | Crear el esquema estrella, cargar las dimensiones y cargar la tabla de hechos desde la base histórica. |
+| [olap/](olap/) · 04 y 05 | Conciliar la estrella con la base histórica y verificar las claves y valores de la ventana común. |
+| [olap/](olap/) · 06 y 07 | Consultar la afluencia promedio por tipo de día y la variación mensual por unidad operativa. |
+| [eda/](eda/) · 01 a 04 | Analizar la evolución mensual por sistema, la brecha por tipo de día, la variación por unidad y las fechas con afluencia inusual. |
+
+Los resultados se documentan en el [modelo dimensional y consultas OLAP](../docs/modelo_dimensional_multisistema.md) y en el [análisis exploratorio multisistema](../docs/analisis_exploratorio_multisistema.md).
+
+El siguiente paso es definir el objetivo predictivo, la unidad, el horizonte, los datos disponibles al emitir el pronóstico, el periodo de prueba y el pronóstico de referencia.

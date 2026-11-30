@@ -34,7 +34,15 @@ Este README debe mantenerse actualizado durante todo el semestre. Si una instruc
 
 **Metodología principal:** CRISP-DM.
 
-**Estado actual:** preparación de datos multisistema.
+**Estado actual:** El Equipo 13 completó la integración histórica de los seis sistemas, validó el esquema en estrella y documentó los resultados de las consultas OLAP y del análisis exploratorio.
+
+| Etapa | Resultado validado | Evidencia |
+|---|---|---|
+| Base histórica | 168,053 observaciones diarias por sistema y unidad operativa. De ellas, 150,572 tienen afluencia conocida y 17,481 conservan `NULL`. | [Cobertura, calidad y procedencia](proyecto/docs/base_historica_multisistema.md) |
+| Modelo dimensional y OLAP | La estrella conserva los 168,053 hechos. La conciliación por sistema dio cero claves faltantes o sobrantes y cero diferencias de afluencia, calidad o procedencia. | [Diseño y validación de la estrella](proyecto/docs/modelo_dimensional_multisistema.md) |
+| Análisis exploratorio | Cuatro consultas describen la evolución mensual, la brecha por tipo de día, la variación por unidad y las fechas con afluencia inusual. Usan la ventana común del 1 de enero de 2022 al 31 de julio de 2026, cuyas 70,844 observaciones ya están incluidas en la histórica. | [Hallazgos y criterios de cobertura](proyecto/docs/analisis_exploratorio_multisistema.md) |
+
+**Siguiente decisión del equipo:** definir qué afluencia se quiere estimar, para qué unidad y con cuánto tiempo de anticipación. Antes del entrenamiento se acordarán los datos disponibles al emitir la predicción, el periodo de prueba y la referencia contra la que se evaluará el modelo.
 
 **Baseline técnico validado:** STC Metro.
 
