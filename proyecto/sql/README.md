@@ -994,7 +994,8 @@ Para verificar una base ya cargada, se utiliza el script `07_validar_tabla_histo
 | [olap/](olap/) · 04 y 05 | Conciliar la estrella con la base histórica y verificar las claves y valores de la ventana común. |
 | [olap/](olap/) · 06 y 07 | Consultar la afluencia promedio por tipo de día y la variación mensual por unidad operativa. |
 | [eda/](eda/) · 01 a 04 | Analizar la evolución mensual por sistema, la brecha por tipo de día, la variación por unidad y las fechas con afluencia inusual. |
+| [eda/05_muestra_metro_2024.sql](eda/05_muestra_metro_2024.sql) | Comprueba la cobertura de las 12 líneas del Metro y extrae las 4,392 observaciones diarias de 2024. Para reproducir el notebook, exportar únicamente el resultado del segundo SELECT, con encabezados `fecha`, `linea` y `afluencia`, a `proyecto/data/processed/clustering_metro/metro_linea_dia_2024.csv`, desde la raíz del repositorio. |
 
 Los resultados se documentan en el [modelo dimensional y consultas OLAP](../docs/modelo_dimensional_multisistema.md) y en el [análisis exploratorio multisistema](../docs/analisis_exploratorio_multisistema.md).
 
-El siguiente paso es definir el objetivo predictivo, la unidad, el horizonte, los datos disponibles al emitir el pronóstico, el periodo de prueba y el pronóstico de referencia.
+La consulta 05 prepara la muestra del clustering descriptivo del Metro en 2024. El avance del modelado y el siguiente objetivo se documentan en el [README del proyecto](../README.md).

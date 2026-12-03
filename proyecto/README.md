@@ -1907,7 +1907,9 @@ La integración física multisistema continúa pendiente.
 
 El equipo completó la integración histórica de los seis sistemas, validó el esquema estrella y documentó los resultados de OLAP y del análisis exploratorio.
 
-El siguiente paso es formular la pregunta predictiva. Antes de entrenar, el equipo definirá qué afluencia quiere estimar, para qué unidad operativa y con cuánta anticipación. También establecerá qué datos estarán disponibles al emitir el pronóstico, qué periodo reservará para la prueba y con qué pronóstico de referencia evaluará el modelo.
+El análisis descriptivo del Metro en 2024 identificó dos perfiles semanales. El sábado, las líneas de un grupo alcanzaron en promedio el 79.7 % de su propia afluencia diaria habitual y las del otro, el 96.9 %. El análisis se puede reproducir con la [consulta de extracción](sql/eda/05_muestra_metro_2024.sql) y el [notebook de clustering](notebooks/clustering_metro_2024.ipynb). La [documentación del análisis](docs/clustering_metro_2024.md) presenta las líneas de cada grupo y la gráfica.
+
+El próximo objetivo es entrenar el primer árbol de regresión con las 45,041 observaciones de entrenamiento y evaluarlo sobre las mismas 15,642 observaciones usadas para comparar las referencias en 2025. La referencia seleccionada fue la mediana de las semanas disponibles para Metrobús y la afluencia de siete días antes para los otros cinco sistemas. Enero a julio de 2026 queda reservado para la evaluación final.
 
 ---
 
@@ -1965,6 +1967,7 @@ Evaluación
 | Comprensión de los datos | Avanzada para Metro, Metrobús, RTP, Cablebús, Trolebús y Tren Ligero |
 | Preparación de datos | Pipelines individuales de los seis sistemas validados |
 | Integración multisistema | Base histórica validada con 168,053 claves. La estrella conserva las 168,053 y la conciliación de las 70,844 claves de la ventana común dio cero diferencias. |
-| Modelado predictivo | Pendiente de definir la variable objetivo, la unidad de predicción, el horizonte y el protocolo de evaluación temporal. |
+| Modelado descriptivo | Clustering de las 12 líneas del Metro en 2024 completado. Entre dos, tres y cuatro grupos, la mayor silueta media correspondió a dos grupos (0.5193). |
+| Modelado predictivo | Muestra de entrenamiento y validación verificada. Referencias evaluadas por sistema en 2025. Pendientes el entrenamiento del árbol y la evaluación final. |
 | Evaluación | Pendiente |
 | Despliegue académico | Pendiente |

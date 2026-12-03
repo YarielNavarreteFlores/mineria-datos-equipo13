@@ -41,8 +41,9 @@ Este README debe mantenerse actualizado durante todo el semestre. Si una instruc
 | Base histórica | 168,053 observaciones diarias por sistema y unidad operativa. De ellas, 150,572 tienen afluencia conocida y 17,481 conservan `NULL`. | [Cobertura, calidad y procedencia](proyecto/docs/base_historica_multisistema.md) |
 | Modelo dimensional y OLAP | La estrella conserva los 168,053 hechos. La conciliación por sistema dio cero claves faltantes o sobrantes y cero diferencias de afluencia, calidad o procedencia. | [Diseño y validación de la estrella](proyecto/docs/modelo_dimensional_multisistema.md) |
 | Análisis exploratorio | Cuatro consultas describen la evolución mensual, la brecha por tipo de día, la variación por unidad y las fechas con afluencia inusual. Usan la ventana común del 1 de enero de 2022 al 31 de julio de 2026, cuyas 70,844 observaciones ya están incluidas en la histórica. | [Hallazgos y criterios de cobertura](proyecto/docs/analisis_exploratorio_multisistema.md) |
+| Clustering de líneas del Metro | Se analizaron 4,392 observaciones de 2024. K-means agrupó las 12 líneas en dos perfiles semanales de seis líneas cada uno. La mayor diferencia se observó el sábado. | [Resultados, figura y reproducción](proyecto/docs/clustering_metro_2024.md) |
 
-**Siguiente decisión del equipo:** definir qué afluencia se quiere estimar, para qué unidad y con cuánto tiempo de anticipación. Antes del entrenamiento se acordarán los datos disponibles al emitir la predicción, el periodo de prueba y la referencia contra la que se evaluará el modelo.
+**Siguiente paso del equipo:** entrenar el primer árbol de regresión para estimar la afluencia diaria por unidad operativa y comparar su MAE con la referencia seleccionada para cada sistema en la validación de 2025. Antes de interpretar los resultados como pronósticos operativos, se precisarán el horizonte y la disponibilidad de los datos al emitir cada predicción.
 
 **Baseline técnico validado:** STC Metro.
 
