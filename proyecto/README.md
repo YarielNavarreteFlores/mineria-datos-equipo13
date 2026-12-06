@@ -1909,7 +1909,12 @@ El equipo completó la integración histórica de los seis sistemas, validó el 
 
 El análisis descriptivo del Metro en 2024 identificó dos perfiles semanales. El sábado, las líneas de un grupo alcanzaron en promedio el 79.7 % de su propia afluencia diaria habitual y las del otro, el 96.9 %. El análisis se puede reproducir con la [consulta de extracción](sql/eda/05_muestra_metro_2024.sql) y el [notebook de clustering](notebooks/clustering_metro_2024.ipynb). La [documentación del análisis](docs/clustering_metro_2024.md) presenta las líneas de cada grupo y la gráfica.
 
-El próximo objetivo es entrenar el primer árbol de regresión con las 45,041 observaciones de entrenamiento y evaluarlo sobre las mismas 15,642 observaciones usadas para comparar las referencias en 2025. La referencia seleccionada fue la mediana de las semanas disponibles para Metrobús y la afluencia de siete días antes para los otros cinco sistemas. Enero a julio de 2026 queda reservado para la evaluación final.
+El equipo completó la validación de 2025 y la prueba retrospectiva de enero a
+julio de 2026 sobre 9,262 observaciones. En los 212 días de prueba de Tren
+Ligero, el árbol de regresión redujo el MAE de 15,312.84 a 13,600.80 frente
+a la referencia semanal, una mejora del 11.18 %. Para los otros cinco sistemas
+se aplicaron las referencias seleccionadas en validación.
+[Protocolo y resultados por sistema](docs/protocolo_arbol_afluencia.md)
 
 ---
 
@@ -1968,6 +1973,6 @@ Evaluación
 | Preparación de datos | Pipelines individuales de los seis sistemas validados |
 | Integración multisistema | Base histórica validada con 168,053 claves. La estrella conserva las 168,053 y la conciliación de las 70,844 claves de la ventana común dio cero diferencias. |
 | Modelado descriptivo | Clustering de las 12 líneas del Metro en 2024 completado. Entre dos, tres y cuatro grupos, la mayor silueta media correspondió a dos grupos (0.5193). |
-| Modelado predictivo | Muestra de entrenamiento y validación verificada. Referencias evaluadas por sistema en 2025. Pendientes el entrenamiento del árbol y la evaluación final. |
-| Evaluación | Pendiente |
+| Modelado predictivo | Árbol de regresión entrenado con datos de los seis sistemas. Método seleccionado por sistema mediante validación en 2025. |
+| Evaluación | Prueba retrospectiva completada sobre 9,262 observaciones de enero a julio de 2026. En los 212 días de Tren Ligero, el árbol redujo el MAE 11.18 % frente a la referencia semanal. |
 | Despliegue académico | Pendiente |
