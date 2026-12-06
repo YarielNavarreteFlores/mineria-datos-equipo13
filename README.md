@@ -43,7 +43,12 @@ Este README debe mantenerse actualizado durante todo el semestre. Si una instruc
 | Análisis exploratorio | Cuatro consultas describen la evolución mensual, la brecha por tipo de día, la variación por unidad y las fechas con afluencia inusual. Usan la ventana común del 1 de enero de 2022 al 31 de julio de 2026, cuyas 70,844 observaciones ya están incluidas en la histórica. | [Hallazgos y criterios de cobertura](proyecto/docs/analisis_exploratorio_multisistema.md) |
 | Clustering de líneas del Metro | Se analizaron 4,392 observaciones de 2024. K-means agrupó las 12 líneas en dos perfiles semanales de seis líneas cada uno. La mayor diferencia se observó el sábado. | [Resultados, figura y reproducción](proyecto/docs/clustering_metro_2024.md) |
 
-**Siguiente paso del equipo:** entrenar el primer árbol de regresión para estimar la afluencia diaria por unidad operativa y comparar su MAE con la referencia seleccionada para cada sistema en la validación de 2025. Antes de interpretar los resultados como pronósticos operativos, se precisarán el horizonte y la disponibilidad de los datos al emitir cada predicción.
+**Modelado predictivo:** el equipo completó la validación de 2025 y la
+prueba retrospectiva de enero a julio de 2026. En Tren Ligero, el árbol
+redujo el error absoluto medio en 11.18 % frente a la referencia semanal
+durante los 212 días de prueba. Los otros cinco sistemas utilizaron las
+referencias elegidas en validación.
+[Protocolo y resultados por sistema](proyecto/docs/protocolo_arbol_afluencia.md)
 
 **Baseline técnico validado:** STC Metro.
 
