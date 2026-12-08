@@ -34,6 +34,8 @@ Este README debe mantenerse actualizado durante todo el semestre. Si una instruc
 
 **Metodología principal:** CRISP-DM.
 
+**Prácticas recientes:** [P5 · Correlaciones y clasificación COVID-19](practica05/) y [P6 · Entrega del proyecto de transporte](practica06/). La P6 incluye acta, reporte, datos, código, presentación y guion. Falta incorporar el video MP4.
+
 **Estado actual:** El Equipo 13 completó la integración histórica de los seis sistemas, validó el esquema en estrella y documentó los resultados de las consultas OLAP y del análisis exploratorio.
 
 | Etapa | Resultado validado | Evidencia |
@@ -1839,11 +1841,11 @@ El proyecto se organiza principalmente mediante **CRISP-DM**.
 | Fase | Propósito | Estado actual |
 |---|---|---|
 | 1. Comprensión del negocio/problema | Problema, pregunta, hipótesis, objetivos, alcance y criterios de éxito | **Avanzada** |
-| 2. Comprensión de los datos | Fuentes, volumen, cobertura, granularidad, diccionarios, perfilado y calidad | **Avanzada con Metro y Metrobús** |
-| 3. Preparación de los datos | Ingesta, limpieza, homologación, integración, transformación y variables derivadas | **En desarrollo** |
-| 4. Modelado | Técnicas estadísticas, asociación, árboles, redes y modelos pertinentes | **Pendiente** |
-| 5. Evaluación | Métricas, validación, comparación, interpretación y limitaciones | **Pendiente** |
-| 6. Despliegue académico | Base analítica, tablero, reporte, presentación, código y exposición | **Pendiente** |
+| 2. Comprensión de los datos | Fuentes, volumen, cobertura, granularidad, diccionarios, perfilado y calidad | **Seis sistemas caracterizados** |
+| 3. Preparación de los datos | Ingesta, limpieza, homologación, integración, transformación y variables derivadas | **Histórica y estrella validadas** |
+| 4. Modelado | Técnicas estadísticas, asociación, árboles, redes y modelos pertinentes | **K-means y árbol documentados** |
+| 5. Evaluación | Métricas, validación, comparación, interpretación y limitaciones | **Validación 2025 y prueba retrospectiva 2026** |
+| 6. Despliegue académico | Base analítica, tablero, reporte, presentación, código y exposición | **Documentación publicada. MP4 pendiente** |
 
 CRISP-DM es iterativo. Una fase posterior puede obligar a regresar a una fase anterior.
 
@@ -2234,12 +2236,12 @@ Debe actualizarse cada vez que exista una nueva práctica.
 
 | # | Práctica real asignada | Relación con proyecto semestral | Estado | Carpeta / evidencia |
 |---|---|---|---|---|
-| 1 | Definición del proyecto semestral | Directa | ✅ Entregada | `practica01/` |
-| 2 | Práctica 2 completada conforme a las instrucciones de la entrega | Relacionada con preparación, calidad, SQL y reproducibilidad| ✅ Entregada | `practica02/` |
+| 1 | Definición del proyecto semestral | Directa | ✅ Entregada | [practica01/](practica01/) |
+| 2 | Práctica 2 completada conforme a las instrucciones de la entrega | Relacionada con preparación, calidad, SQL y reproducibilidad| ✅ Entregada | [practica02/](practica02/) |
 | 3 | Modelo multidimensional y ETL | Diseño dimensional, migración y exploración de registros de COVID-19 | ✅ Entregada | [practica03/](practica03/) |
 | 4 | Lattice de cubos de datos y exploración OLAP | Exploración del modelo de vigilancia de la Práctica 3 mediante cubos y un tablero en Metabase | ✅ Entregada | [practica04/](practica04/) |
-| 5 | Por definir | Por determinar | ⚪ Pendiente | — |
-| 6 | Por definir | Por determinar | ⚪ Pendiente | — |
+| 5 | Correlaciones y clasificación de hospitalización | Modelado en Spark sobre los cubos de vigilancia COVID-19 | Reporte y resultados publicados | [Práctica 5](practica05/) |
+| 6 | Proyecto integrador final | Demanda del transporte público de la CDMX | Entrega documental publicada. MP4 pendiente | [Práctica 6](practica06/) |
 | 7 | Por definir | Por determinar | ⚪ Pendiente | — |
 | 8 | Por definir | Por determinar | ⚪ Pendiente | — |
 | 9 | Por definir | Por determinar | ⚪ Pendiente | — |
@@ -2497,6 +2499,10 @@ mineria-datos-equipo13/
 │   ├── evidencias/
 │   └── reporte/
 │
+├── practica03/
+├── practica04/
+├── practica05/
+├── practica06/
 └── proyecto/
     ├── README.md
     │
@@ -3317,6 +3323,9 @@ Nunca se debe mantener una regla del README si contradice una instrucción poste
 | Tag Práctica 2 | ✅ `practica-02-entregada` |
 | Práctica 1 | ✅ Entregada |
 | Práctica 2 | ✅ Entregada |
+| Prácticas 3 y 4 | Entregadas |
+| [Práctica 5](practica05/) | Reporte y resultados publicados |
+| [Práctica 6](practica06/) | Entrega documental publicada. MP4 pendiente |
 | Comprensión del problema | ✅ Avanzada |
 | Comprensión de datos Metro | ✅ Avanzada |
 | Comprensión de datos Metrobús | ✅ Avanzada |
@@ -3327,9 +3336,9 @@ Nunca se debe mantener una regla del README si contradice una instrucción poste
 | Integración física en la ventana común | ✅ 70,844 claves en `proyecto.afluencia_diaria_multisistema` |
 | [Base histórica multisistema](proyecto/docs/base_historica_multisistema.md) | ✅ 168,053 claves validadas en `proyecto.afluencia_diaria_historica`, de las cuales 150,572 tienen afluencia y 17,481 conservan `NULL` |
 | [Modelo dimensional / OLAP](proyecto/docs/modelo_dimensional_multisistema.md) | ✅ Estrella implementada y conciliada en PostgreSQL. Dos consultas OLAP verificadas en DBeaver. |
-| Modelado | ⚪ Pendiente |
-| Evaluación | ⚪ Pendiente |
-| Entregables finales | ⚪ Pendiente |
+| Modelado | K-means y árbol de regresión documentados |
+| Evaluación | Comparación frente a referencias semanales en la prueba de 2026 |
+| Entregables finales | [Materiales publicados y MP4 pendiente](practica06/) |
 
 ## Estado por sistema de transporte
 

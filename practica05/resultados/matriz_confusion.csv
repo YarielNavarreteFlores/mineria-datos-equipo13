@@ -1,0 +1,6 @@
+cubo,algoritmo,tn_amb_ok,fp_falsa_alerta,fn_hosp_perdido,tp_hosp_ok
+Cubo_1_2D_Tiempo_Edad,LogisticRegression,223996,175450,6305,14178
+Cubo_2_2D_Geografia_Edad,LogisticRegression,257361,142085,6519,13964
+Cubo_3_3D_Lattice_P4,LogisticRegression,277914,121532,5143,15340
+Cubo_4_3D_Enriquecido_Clinico,LogisticRegression,324854,74592,4563,15920
+Cubo_4_3D_Enriquecido_Clinico,RandomForest,340202,59244,5405,15078

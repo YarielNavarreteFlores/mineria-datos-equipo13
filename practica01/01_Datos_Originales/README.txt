@@ -21,3 +21,5 @@ Recursos descargados:
 - Diccionario de Datos (Afluencia desglosada)
 
 Archivos originales sin modificación.
+
+El paquete final de fuentes de seis sistemas se describe en ../../practica06/README.md.

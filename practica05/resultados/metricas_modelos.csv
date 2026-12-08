@@ -1,0 +1,6 @@
+cubo,algoritmo,num_variables,accuracy,precision_hosp,recall_hosp,f1_hosp,f1_weighted,auc_roc,tiempo_segundos
+Cubo_1_2D_Tiempo_Edad,LogisticRegression,3,0.5672,0.0748,0.6922,0.135,0.6833,0.7234,70.48
+Cubo_2_2D_Geografia_Edad,LogisticRegression,2,0.6461,0.0895,0.6817,0.1582,0.7458,0.737,36.82
+Cubo_3_3D_Lattice_P4,LogisticRegression,4,0.6983,0.1121,0.7489,0.195,0.7842,0.7947,54.26
+Cubo_4_3D_Enriquecido_Clinico,LogisticRegression,15,0.8115,0.1759,0.7772,0.2869,0.8619,0.8755,72.57
+Cubo_4_3D_Enriquecido_Clinico,RandomForest,15,0.846,0.2029,0.7361,0.3181,0.8842,0.8802,124.38

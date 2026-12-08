@@ -1,0 +1,18 @@
+variable_a,variable_b,pearson_r,abs_r,intensidad
+neumonia,hospitalizado,0.4461,0.4461,Moderada
+neumonia,defuncion,0.3567,0.3567,Moderada
+renal_cronica,hospitalizado,0.1686,0.1686,Debil
+diabetes,hospitalizado,0.1658,0.1658,Debil
+hipertension,hospitalizado,0.1576,0.1576,Debil
+edad,defuncion,0.15,0.15,Debil
+edad,hospitalizado,0.1314,0.1314,Debil
+cardiovascular,hospitalizado,0.1291,0.1291,Debil
+hipertension,defuncion,0.1168,0.1168,Debil
+diabetes,defuncion,0.1153,0.1153,Debil
+edad,neumonia,0.1128,0.1128,Debil
+epoc,hospitalizado,0.1119,0.1119,Debil
+renal_cronica,defuncion,0.1118,0.1118,Debil
+sexo_hombre,hospitalizado,0.0333,0.0333,Muy debil
+sexo_hombre,defuncion,0.0279,0.0279,Muy debil
+obesidad,hospitalizado,0.0266,0.0266,Muy debil
+obesidad,defuncion,0.0216,0.0216,Muy debil
