@@ -17,3 +17,5 @@ P3_08, P3_11 y P3_12 se recuperaron de los scripts de la práctica. P3_09, P3_10
 Control de referencia: 1,999,998 hechos de la fuente 2022 y 99,999 de la fuente 2023; una unidad de medida por hecho. Los CSV de niveles 1D, 2D y 3D agrupan la misma muestra. Cada nivel se concilia por separado.
 
 Carpetas: SQL (scripts), Catalogos (documentación del profesor y correspondencia), Consultas_LLM (prompt, fichas y respuestas), Evidencias (capturas), Resultados (CSV) y Figuras (PNG). La fecha de portada es la indicada para la entrega. Las fichas y capturas conservan la fecha real de ejecución.
+
+Para seguir del modelo dimensional al análisis en Spark, consultar ../../practica05/README.md.

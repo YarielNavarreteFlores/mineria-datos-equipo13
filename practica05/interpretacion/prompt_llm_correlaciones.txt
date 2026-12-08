@@ -1,0 +1,26 @@
+Actua como epidemiólogo y científico de datos. Analiza las siguientes correlaciones de Pearson calculadas en Apache Spark 3.5 sobre 2,099,997 registros de vigilancia COVID-19 en México (2022-2023), donde 101,630 (4.84%) fueron hospitalizados y 17,559 (0.84%) fallecieron.
+
+| Variable A | Variable B | Pearson r | Intensidad |
+|---|---|---:|---|
+| neumonia | hospitalizado | 0.4461 | Moderada |
+| neumonia | defuncion | 0.3567 | Moderada |
+| renal_cronica | hospitalizado | 0.1686 | Debil |
+| diabetes | hospitalizado | 0.1658 | Debil |
+| hipertension | hospitalizado | 0.1576 | Debil |
+| edad | defuncion | 0.1500 | Debil |
+| edad | hospitalizado | 0.1314 | Debil |
+| cardiovascular | hospitalizado | 0.1291 | Debil |
+| hipertension | defuncion | 0.1168 | Debil |
+| diabetes | defuncion | 0.1153 | Debil |
+| edad | neumonia | 0.1128 | Debil |
+| epoc | hospitalizado | 0.1119 | Debil |
+| renal_cronica | defuncion | 0.1118 | Debil |
+| sexo_hombre | hospitalizado | 0.0333 | Muy debil |
+| sexo_hombre | defuncion | 0.0279 | Muy debil |
+| obesidad | hospitalizado | 0.0266 | Muy debil |
+| obesidad | defuncion | 0.0216 | Muy debil |
+
+Responde de forma técnica y concisa:
+1. ¿Cuáles son los 3 hallazgos clínicos más relevantes y qué explican?
+2. ¿Por qué correlaciones como diabetes-defunción u obesidad-defunción salen numéricamente bajas en Pearson aunque sean factores de riesgo conocidos (efecto de prevalencia y desbalanceo de clases)?
+3. Explica brevemente por qué estas correlaciones NO implican causalidad directa.

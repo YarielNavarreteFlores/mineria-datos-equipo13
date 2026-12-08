@@ -47,3 +47,5 @@ Antes de abrir el libro de Tableau, reconstruir la base PostgreSQL y verificar l
 Las tablas RAW se conservan sin modificaciones.
 La capa CLEAN corrige representación y homologación
 sin eliminar los registros originales.
+
+Entrega final del proyecto de transporte: ../practica06/README.md

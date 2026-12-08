@@ -1,5 +1,7 @@
 # Práctica 3 · Modelo multidimensional y ETL
 
+La [Práctica 5](../practica05/) utiliza este esquema como origen de la vista de correlaciones y clasificación.
+
 Minería de Datos · ESCOM-IPN · Equipo 13 · Grupo 5AV1 · 2026-B
 
 A partir de la tabla histórica de vigilancia de COVID-19 de la [Práctica 2](../practica02/), construimos un esquema estrella en PostgreSQL para analizar los registros por mes de ingreso, entidad de residencia y clasificación final.

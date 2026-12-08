@@ -9,3 +9,5 @@ Requisito para consultar los hechos: PostgreSQL con la base covid20a23sedi y el 
 5. Comprobar la matriz con enero de 2022 y ÁLVARO OBREGÓN. Debe mostrar 32,488 ambulatorios y 123 hospitalizados.
 6. Para medir tiempos anteponer EXPLAIN (ANALYZE, BUFFERS) al SELECT deseado. evidencias incluye el plan completo del cubo 3D y un extracto del 0D.
 7. interpretacion contiene el prompt y la respuesta de Qwen. La tabla de contraste está en el reporte.
+
+Continuación del lattice en Spark y MLlib: ../practica05/README.md

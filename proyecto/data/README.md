@@ -1,5 +1,7 @@
 # Datos del proyecto semestral
 
+La [entrega P6](../../practica06/) reúne los ocho CSV originales y la copia restaurable de la histórica.
+
 Esta carpeta contiene la organización de datos utilizada por el proyecto:
 
 **Inteligencia de demanda de los principales sistemas de transporte público de la Ciudad de México.**

@@ -1,0 +1,4 @@
+etapa,registros_procesados,tiempo_segundos
+carga_jdbc_postgresql,2099997,36.554
+correlaciones_pearson_pares_sql,2099997,8.624
+matriz_correlacion_mllib_14x14,2085706,24.189

@@ -1,5 +1,7 @@
 # Práctica 2 — Ingesta, limpieza y EDA
 
+La [Práctica 5](../practica05/) retoma estos datos de vigilancia a través del modelo dimensional de P3.
+
 Unidad de Aprendizaje: Minería de Datos  
 Licenciatura en Ciencia de Datos — ESCOM-IPN  
 Periodo: 2026-B

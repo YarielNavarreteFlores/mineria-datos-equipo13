@@ -1,5 +1,7 @@
 # SQL del proyecto semestral
 
+La [entrega P6](../../practica06/) incluye el código fuente y el paquete de restauración de la histórica.
+
 Esta carpeta contiene la implementación PostgreSQL del pipeline de datos del proyecto.
 
 Base de datos principal:

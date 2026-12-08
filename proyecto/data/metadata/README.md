@@ -1,5 +1,7 @@
 # Metadatos y procedencia
 
+Los manifiestos de esta carpeta permiten contrastar los archivos de origen de la [entrega P6](../../../practica06/).
+
 Esta carpeta registra información sobre las fuentes utilizadas por el proyecto semestral.
 
 El objetivo es separar dos conceptos:

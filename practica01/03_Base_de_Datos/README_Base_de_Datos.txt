@@ -58,3 +58,5 @@ Antes de abrir Tableau:
 2. Verificar que PostgreSQL esté activo.
 3. Confirmar la conexión al esquema practica01.
 4. Ingresar las credenciales locales cuando Tableau las solicite.
+
+La restauración de la base histórica final se documenta en ../../practica06/README.md.

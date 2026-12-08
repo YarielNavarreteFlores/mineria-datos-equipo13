@@ -8,7 +8,9 @@ Equipo 13 — Licenciatura en Ciencia de Datos, ESCOM-IPN.
 
 ## Estado actual
 
-El proyecto se encuentra en la fase de **Preparación de Datos de CRISP-DM**, con seis sistemas de transporte caracterizados mediante pipelines individuales reproducibles:
+El equipo completó la preparación de la histórica, el análisis OLAP, el clustering y la evaluación retrospectiva del pronóstico. La [entrega integradora de P6](../practica06/) reúne los materiales finales disponibles. Queda pendiente el MP4.
+
+Los pipelines reproducibles cubren seis sistemas:
 
 - Metro;
 - Metrobús;
