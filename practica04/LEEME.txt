@@ -1,13 +1,36 @@
-Práctica 4 · Minería de Datos · Equipo 13 · 5AV1
-Los reportes en PDF y Word están en la carpeta reporte/.
-Requisito para consultar los hechos: PostgreSQL con la base covid20a23sedi y el esquema p3_covid cargado en la Práctica 3.
-1. Desde codigo, ejecutar: python P4_03_generar_lattice.py
-   Escribe ocho SELECT en sql_lattice y muestra sus nombres. Python 3, solo biblioteca estándar.
-2. En DBeaver abrir un archivo SQL en la conexión anterior y ejecutar la sentencia completa. Comparar 0D con los totales del reporte.
-3. consultas_olap contiene versiones reproducibles de las operaciones y tarjetas a partir del modelo y filtros documentados. Los CSV originales están en resultados. Los nombres de mes y separadores de millares de esos archivos corresponden al formato de Metabase.
-4. Abrir tablero_4_matriz_metabase.sql en el editor SQL de Metabase. Para cada variable crear un filtro de campo y usar el alias indicado en el encabezado. Guardar la pregunta como tabla. Añadirla al tablero y vincular sus filtros de fecha y alcaldía a los parámetros correspondientes. El tablero se ejecuta en la instalación local del equipo.
-5. Comprobar la matriz con enero de 2022 y ÁLVARO OBREGÓN. Debe mostrar 32,488 ambulatorios y 123 hospitalizados.
-6. Para medir tiempos anteponer EXPLAIN (ANALYZE, BUFFERS) al SELECT deseado. evidencias incluye el plan completo del cubo 3D y un extracto del 0D.
-7. interpretacion contiene el prompt y la respuesta de Qwen. La tabla de contraste está en el reporte.
+Práctica 4 · Lattice de cubos y OLAP · Equipo 13 · 5AV1 · 2026-B
 
-Continuación del lattice en Spark y MLlib: ../practica05/README.md
+La entrada es p3_covid.fact_registro_covid en la base covid20a23sedi.
+La instalación se describe en ../practica03/README.md. Los reportes son
+reporte/Practica_4_Equipo_13.pdf y reporte/Practica_4_Equipo_13.docx.
+
+GENERAR Y COMPROBAR LAS CONSULTAS
+
+1. Desde practica04/ ejecutar con Python 3 y su biblioteca estándar
+   python codigo/P4_03_generar_lattice.py
+   El generador escribe ocho archivos en codigo/sql_lattice/. Si ya están
+   disponibles se pueden consultar directamente sin sobrescribirlos.
+2. En DBeaver ejecutar consultas_olap/control_0D.sql y comparar el total
+   con codigo/sql_lattice/0D_total.sql. Se esperan 2,099,997 registros.
+3. Las dimensiones son tipo de paciente, municipio y mes de ingreso.
+   Hay un total general, tres cubos 1D, tres 2D y uno 3D. Cada cubo agrega
+   la misma población. Sumar la columna registros de un cubo a la vez.
+   Ver resultados/P4_07_tipo_paciente_municipio_mes.csv. Los separadores
+   de millares y nombres de mes corresponden al formato de Metabase.
+
+EXPLORACIÓN Y TABLERO
+
+4. Ejecutar los scripts 10 a 13 de consultas_olap/ para revisar drill-down,
+   roll-up, slice y dice. Comparar con los CSV del mismo número.
+5. En Metabase abrir consultas_olap/tablero_4_matriz_metabase.sql.
+   Crear filtros de campo usando los alias del encabezado y guardar como
+   tabla. Vincular en el tablero los filtros de fecha y alcaldía.
+   Para enero de 2022, Álvaro Obregón, CDMX, se esperan 32,488 registros
+   ambulatorios y 123 hospitalizados. El tablero se ejecuta localmente.
+6. Para medir tiempos anteponer EXPLAIN (ANALYZE, BUFFERS) al SELECT.
+   En evidencias/ se conservan el plan 3D y un extracto del 0D.
+7. En interpretacion/ se guardan el prompt y la respuesta de Qwen.
+   El reporte incluye la tabla de contraste.
+
+Continuación en Spark y MLlib en ../practica05/README.md.
+Los cubos de transporte se documentan aparte en ../proyecto/sql/README.md.
