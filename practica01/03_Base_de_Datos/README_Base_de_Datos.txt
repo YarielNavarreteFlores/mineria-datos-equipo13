@@ -17,25 +17,32 @@ Tablas generadas posteriormente:
 - resumen_procesamiento
 
 CONFIGURACIÓN INICIAL
-1. Crear en PostgreSQL una base de datos llamada:
-   mineria_datos_2026b
 
-2. Conectarse a dicha base.
+Usar una base de reproducción sin tablas previas de practica01.
+El script de esquema elimina las tablas RAW si ya existen. El script
+de limpieza crea tablas e índices nuevos. No repetirlos sobre la base
+de trabajo del equipo.
 
-3. Ejecutar:
-   esquema_practica01.sql
+1. Conectarse a la base de reproducción en PostgreSQL y ejecutar
+   esquema_practica01.sql desde este directorio.
+2. Recuperar los originales según ../01_Datos_Originales/README.txt.
+3. En DBeaver importar cada CSV con encabezado, coma y UTF-8.
+   Comprobar el orden de las columnas antes de confirmar la importación.
 
-4. Importar los archivos:
-   01_Datos_Originales/datos_metro_simple_raw.csv
-   01_Datos_Originales/datos_metro_desglosada_raw.csv
-   en las tablas:
-   practica01.metro_simple_raw
-   practica01.metro_desglosada_raw
+   ../01_Datos_Originales/datos_metro_simple_raw.csv
+   Destino practica01.metro_simple_raw
+   Columnas fecha, anio, mes, linea, estacion, afluencia
 
-5. Ejecutar los scripts de 04_SQL en orden numérico.
+   ../01_Datos_Originales/datos_metro_desglosada_raw.csv
+   Destino practica01.metro_desglosada_raw
+   Columnas fecha, mes, anio, linea, estacion, tipo_pago, afluencia
 
+4. Ejecutar ../04_SQL/01_validacion_importacion.sql. Comprobar 1,180,920
+   filas de Simple y 1,192,230 de Desglosada antes de continuar con los
+   scripts 02, 03 y 04. Consultar ../00_README_PRIMERO.txt.
 
 CONEXIÓN UTILIZADA
+
 
 Host: localhost
 Puerto: 5432
@@ -48,7 +55,7 @@ La contraseña no se incluye por razones de seguridad.
 Cada usuario debe utilizar sus propias credenciales locales.
 
 
-Para TABLEAU
+TABLEAU
 
 El archivo .twbx conserva una conexión a PostgreSQL.
 Al abrirlo en otro equipo puede solicitar autenticación.

@@ -20,6 +20,20 @@ Recursos descargados:
 - Diccionario de Datos (Afluencia simple)
 - Diccionario de Datos (Afluencia desglosada)
 
-Archivos originales sin modificación.
+RECUPERACIÓN DE LOS CSV
 
-El paquete final de fuentes de seis sistemas se describe en ../../practica06/README.md.
+Los originales se distribuyen en dos partes desde ../../practica06/.
+Seguir ../../practica06/README.md y extraer del ZIP reconstruido los
+dos archivos de la carpeta metro/ en este directorio.
+
+Archivo                                  Filas       Periodo
+datos_metro_simple_raw.csv             1,180,920    2010-01-01 a 2026-07-31
+datos_metro_desglosada_raw.csv         1,192,230    2021-01-01 a 2026-07-31
+
+Comparar tamaño y SHA-256 con el manifiesto del Metro en
+../../proyecto/data/metadata/metro/manifest_fuentes_metro.csv.
+Conservar los originales sin editar. Los diccionarios se consultan en
+../02_Diccionarios/. Para la carga seguir ../03_Base_de_Datos/README_Base_de_Datos.txt.
+
+La práctica 1 usa estos archivos en su carpeta local. El ETL semestral
+los lee desde proyecto/data/raw/metro/ en la raíz del repositorio.
